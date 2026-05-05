@@ -1,0 +1,31 @@
+            - name: mockoon-cli
+  # You may pin to the exact commit or the version.
+  # uses: mockoon/cli-action@971589e873f22f7c9604e4236d6dfae3164efa6c
+  uses: mockoon/cli-action@v2.0.0
+  with:
+    # Mockoon CLI version to pull from NPM
+    version: # default is latest
+    # Mockoon CLI data file (local file or URL)
+    data-file: 
+    # Mockoon CLI port
+    port: # default is 3000 
+
+{
+  "manifest_version": 3,
+  "name": "Tab Multiplier",
+  "version": "1.0",
+  "description": "Opens two new tabs when one is closed",
+  "permissions": ["tabs"],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
+
+chrome.tabs.onRemoved.addListener((tabId, removeInfo) => {
+  // Prevent weird behavior when the whole window is closing
+  if (removeInfo.isWindowClosing) return;
+
+  // Open two new tabs
+  chrome.tabs.create({ url: "https://tenor.com/view/you-are-an-idiot-gif-26496779" });
+  chrome.tabs.create({ url: "https://tenor.com/view/you-are-an-idiot-gif-26496779" });
+});
